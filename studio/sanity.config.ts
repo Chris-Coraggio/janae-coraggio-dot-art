@@ -21,6 +21,7 @@ export default defineConfig({
           .items([
             S.listItem().title("Homepage Gallery").child(S.document().schemaType("homeGallery").documentId("homeGallery")),
             S.listItem().title("Books").child(S.documentTypeList("book").title("Books")),
+            S.listItem().title("Books Page").child(S.document().schemaType("booksPage").documentId("booksPage")),
             S.listItem().title("About Page").child(S.document().schemaType("aboutPage").documentId("aboutPage")),
             S.listItem().title("Workshops Page").child(S.document().schemaType("workshopsPage").documentId("workshopsPage")),
             S.listItem().title("Murals Page").child(S.document().schemaType("muralsPage").documentId("muralsPage")),

@@ -1,4 +1,6 @@
 {
+  "title": "Murals",
+  "navbar_enabled": true,
   "headline": "Murals & Community Art",
   "body_html": "<p>Please reach out if you&#x27;re interested in commissioning a custom indoor or outdoor mural, interactive community wall, or large-scale installation! You can find my mural work at:</p><ul><li>Simonds Elementary School, San Jose CA </li><li>Stratford Private School, Santa Clara CA</li></ul>",
   "videos": [

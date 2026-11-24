@@ -145,15 +145,26 @@ const booksOut = books.map((book) => {
 writeFileSync("_data/sanity/books.json", JSON.stringify(booksOut, null, 2));
 console.log(`✓ books: ${booksOut.length} document(s)`);
 
+// ── Books Page (Catalog Heading & Title) ────────────────────────────────────
+const booksPageDoc = await client.fetch(`*[_type == "booksPage"][0]{ title, navbar_enabled }`);
+const booksPageOut = {
+  title: booksPageDoc?.title || "Books",
+  navbar_enabled: booksPageDoc?.navbar_enabled !== false,
+};
+writeFileSync("_data/sanity/booksPage.json", JSON.stringify(booksPageOut, null, 2));
+console.log(`✓ booksPage: ${booksPageDoc ? "found" : "using fallback"}`);
+
 // ── About page ───────────────────────────────────────────────────────────────
-const about = await client.fetch(`*[_type == "aboutPage"][0]{ bio, features }`);
+const about = await client.fetch(`*[_type == "aboutPage"][0]{ title, navbar_enabled, bio, features }`);
 
 const aboutOut = about
   ? {
+      title: about.title || "About",
+      navbar_enabled: about.navbar_enabled !== false,
       bio_html: portableToHtml(about.bio),
       features_html: portableToHtml(about.features),
     }
-  : {};
+  : { title: "About", navbar_enabled: true };
 
 writeFileSync("_data/sanity/about.json", JSON.stringify(aboutOut, null, 2));
 console.log(`✓ about: ${about ? "found" : "not yet in Sanity — using fallback"}`);
@@ -161,6 +172,8 @@ console.log(`✓ about: ${about ? "found" : "not yet in Sanity — using fallbac
 // ── Workshops page ───────────────────────────────────────────────────────────
 const workshops = await client.fetch(
   `*[_type == "workshopsPage"][0]{
+    title,
+    navbar_enabled,
     headline,
     body,
     images[]{
@@ -175,6 +188,8 @@ const workshops = await client.fetch(
 
 const workshopsOut = workshops
   ? {
+      title: workshops.title || "Workshops",
+      navbar_enabled: workshops.navbar_enabled !== false,
       headline: workshops.headline ?? null,
       body_html: portableToHtml(workshops.body),
       images: (workshops.images || []).map((img) => ({
@@ -185,14 +200,16 @@ const workshopsOut = workshops
         height: img.height,
       })),
     }
-  : {};
+  : { title: "Workshops", navbar_enabled: true };
 
 writeFileSync("_data/sanity/workshops.json", JSON.stringify(workshopsOut, null, 2));
-console.log(`✓ workshops: ${workshops ? `${workshopsOut.images.length} image(s)` : "not yet in Sanity — using fallback"}`);
+console.log(`✓ workshops: ${workshops ? `${workshopsOut.images?.length || 0} image(s)` : "not yet in Sanity — using fallback"}`);
 
 // ── Murals page ──────────────────────────────────────────────────────────────
 const murals = await client.fetch(
   `*[_type == "muralsPage"][0]{
+    title,
+    navbar_enabled,
     headline,
     body,
     videos[]{
@@ -204,6 +221,8 @@ const murals = await client.fetch(
 
 const muralsOut = murals
   ? {
+      title: murals.title || "Murals",
+      navbar_enabled: murals.navbar_enabled !== false,
       headline: murals.headline ?? null,
       body_html: portableToHtml(murals.body),
       videos: (murals.videos || []).map((v) => ({
@@ -212,19 +231,21 @@ const muralsOut = murals
         embed_url: toYoutubeEmbedUrl(v.url),
       })),
     }
-  : {};
+  : { title: "Murals", navbar_enabled: true };
 
 writeFileSync("_data/sanity/murals.json", JSON.stringify(muralsOut, null, 2));
-console.log(`✓ murals: ${murals ? `${muralsOut.videos.length} video(s)` : "not yet in Sanity — using fallback"}`);
+console.log(`✓ murals: ${murals ? `${muralsOut.videos?.length || 0} video(s)` : "not yet in Sanity — using fallback"}`);
 
 // ── Contact page ────────────────────────────────────────────────────────────
-const contact = await client.fetch(`*[_type == "contactPage"][0]{ body }`);
+const contact = await client.fetch(`*[_type == "contactPage"][0]{ title, navbar_enabled, body }`);
 
 const contactOut = contact
   ? {
+      title: contact.title || "Contact",
+      navbar_enabled: contact.navbar_enabled !== false,
       body_html: portableToHtml(contact.body),
     }
-  : {};
+  : { title: "Contact", navbar_enabled: true };
 
 writeFileSync("_data/sanity/contact.json", JSON.stringify(contactOut, null, 2));
 console.log(`✓ contact: ${contact ? "found" : "not yet in Sanity — using fallback"}`);

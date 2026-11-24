@@ -8,9 +8,26 @@ layout: default
   </style>
 {% endif %}
 
+{% assign display_title = page.title %}
+{% if page.url contains '/workshops' and site.data.sanity.workshops.title %}
+  {% assign display_title = site.data.sanity.workshops.title %}
+{% elsif page.url contains '/murals' and site.data.sanity.murals.title %}
+  {% assign display_title = site.data.sanity.murals.title %}
+{% elsif page.url contains '/contact' and site.data.sanity.contact.title %}
+  {% assign display_title = site.data.sanity.contact.title %}
+{% elsif page.url contains '/about' and site.data.sanity.about.title %}
+  {% assign display_title = site.data.sanity.about.title %}
+{% elsif page.url contains '/books/' %}
+  {% assign book_slug = page.url | remove: '/books/' | remove: '/' %}
+  {% assign _book = site.data.sanity.books | where: 'slug', book_slug | first %}
+  {% if _book and _book.title %}
+    {% assign display_title = _book.title %}
+  {% endif %}
+{% endif %}
+
 <div class="post">
   <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
+    <h1 class="post-title">{{ display_title }}</h1>
     <p class="post-description">{{ page.description }}</p>
   </header>
 

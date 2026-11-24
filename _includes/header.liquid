@@ -41,7 +41,19 @@
           <!-- Other pages -->
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
           {% for p in sorted_pages %}
-            {% if p.nav and p.autogen == null %}
+            {% assign nav_enabled = true %}
+            {% if p.url contains '/workshops' and site.data.sanity.workshops.navbar_enabled == false %}
+              {% assign nav_enabled = false %}
+            {% elsif p.url contains '/murals' and site.data.sanity.murals.navbar_enabled == false %}
+              {% assign nav_enabled = false %}
+            {% elsif p.url contains '/contact' and site.data.sanity.contact.navbar_enabled == false %}
+              {% assign nav_enabled = false %}
+            {% elsif p.url contains '/about' and site.data.sanity.about.navbar_enabled == false %}
+              {% assign nav_enabled = false %}
+            {% elsif p.url contains '/books' and site.data.sanity.booksPage.navbar_enabled == false %}
+              {% assign nav_enabled = false %}
+            {% endif %}
+            {% if p.nav and p.autogen == null and nav_enabled %}
               {% if p.dropdown %}
                 {% assign has_active_child = false %}
                 {% for child in p.children %}
@@ -105,8 +117,20 @@
                   {%- else -%}
                     {%- assign url = p.url -%}
                   {%- endif %}
+                  {% assign nav_label = p.nav_title | default: p.title %}
+                  {% if p.url contains '/workshops' and site.data.sanity.workshops.title %}
+                    {% assign nav_label = site.data.sanity.workshops.title %}
+                  {% elsif p.url contains '/murals' and site.data.sanity.murals.title %}
+                    {% assign nav_label = site.data.sanity.murals.title %}
+                  {% elsif p.url contains '/contact' and site.data.sanity.contact.title %}
+                    {% assign nav_label = site.data.sanity.contact.title %}
+                  {% elsif p.url contains '/about' and site.data.sanity.about.title %}
+                    {% assign nav_label = site.data.sanity.about.title %}
+                  {% elsif p.url contains '/books' and site.data.sanity.booksPage.title %}
+                    {% assign nav_label = site.data.sanity.booksPage.title %}
+                  {% endif %}
                   <a class="nav-link" href="{{ url | relative_url }}">
-                    {%- if p.nav_title -%}{{- p.nav_title -}}{%- else -%}{{- p.title -}}{%- endif -%}
+                    {{- nav_label -}}
                     {% if page.url contains p.url %}
                       <span class="sr-only">(current)</span>
                     {% endif %}

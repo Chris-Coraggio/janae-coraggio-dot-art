@@ -20,6 +20,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
+{% assign meta_page_title = page.title %}
+{% if page.url contains '/workshops' and site.data.sanity.workshops.title %}
+  {% assign meta_page_title = site.data.sanity.workshops.title %}
+{% elsif page.url contains '/murals' and site.data.sanity.murals.title %}
+  {% assign meta_page_title = site.data.sanity.murals.title %}
+{% elsif page.url contains '/contact' and site.data.sanity.contact.title %}
+  {% assign meta_page_title = site.data.sanity.contact.title %}
+{% elsif page.url contains '/about' and site.data.sanity.about.title %}
+  {% assign meta_page_title = site.data.sanity.about.title %}
+{% elsif page.url == '/books/' and site.data.sanity.booksPage.title %}
+  {% assign meta_page_title = site.data.sanity.booksPage.title %}
+{% elsif page.url contains '/books/' %}
+  {% assign book_slug = page.url | remove: '/books/' | remove: '/' %}
+  {% assign _book = site.data.sanity.books | where: 'slug', book_slug | first %}
+  {% if _book and _book.title %}
+    {% assign meta_page_title = _book.title %}
+  {% endif %}
+{% endif %}
 <title>
   {% if site.title == 'blank' %}
     {% capture title %}{{ author_name }}{% endcapture %}
@@ -27,12 +45,12 @@
     {% capture title %}{{ site.title }}{% endcapture %}
   {% endif %}
   {% if page.url == '/blog/index.html' %}
-    {{ page.title }} | {{ title }}
-  {% elsif page.title != 'blank' and page.url != '/' %}
-    {% if page.title == null or page.title == '' %}
+    {{ meta_page_title }} | {{ title }}
+  {% elsif meta_page_title != 'blank' and page.url != '/' %}
+    {% if meta_page_title == null or meta_page_title == '' %}
       {{ page.date | date: '%Y' }} | {{ title }}
     {% else %}
-      {{ page.title }} | {{ title }}
+      {{ meta_page_title }} | {{ title }}
     {% endif %}
   {% else %}
     {{ title }}
@@ -55,7 +73,7 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta property="og:title" content="{% if meta_page_title %}{{ title }} | {{ meta_page_title }}{% else %}{{ title }}{% endif %}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
   <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% if page.og_image or site.og_image %}
@@ -65,7 +83,7 @@
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta name="twitter:title" content="{% if meta_page_title %}{{ meta_page_title }}{% else %}{{ title }}{% endif %}">
   <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% if page.og_image or site.og_image %}
     <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
@@ -233,7 +251,7 @@
         "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
         "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
         "description": "{% if page.description %}{{ page.description }}{% else if site.description %}{{ site.description }}{% endif %}",
-        "headline": "{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}",
+        "headline": "{% if meta_page_title %}{{ meta_page_title }}{% else %}{{ site.title }}{% endif %}",
         {% if sameaslinks != blank %}
         "sameAs": {{ sameaslinks | jsonify }},
         {% endif %}
