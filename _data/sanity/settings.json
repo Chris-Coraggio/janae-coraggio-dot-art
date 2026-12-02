@@ -1,5 +1,20 @@
 {
-  "headerLogoAnimated": null,
-  "headerLogo": null,
-  "footerLogo": null
+  "headerLogoAnimated": {
+    "url": "https://cdn.sanity.io/images/jto96msg/production/32c4664889aca2aac99ffc823f1965a5d82ed07f-720x575.gif",
+    "alt": "Janae Dueck Coraggio",
+    "width": 720,
+    "height": 575
+  },
+  "headerLogo": {
+    "url": "https://cdn.sanity.io/images/jto96msg/production/091fe73d21cc2a912bfeb1c54a3050bae2191a63-1407x1331.jpg",
+    "alt": "Janae Dueck Coraggio",
+    "width": 1407,
+    "height": 1331
+  },
+  "footerLogo": {
+    "url": "https://cdn.sanity.io/images/jto96msg/production/77e62e21a9b9716326bab23d5883ba7f835d63f5-1024x543.gif",
+    "alt": "Janae Dueck Coraggio",
+    "width": 1024,
+    "height": 543
+  }
 }

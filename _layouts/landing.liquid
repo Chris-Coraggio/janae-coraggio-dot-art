@@ -21,17 +21,7 @@
     {% include header.liquid %}
 
     <!-- Logo -->
-    <div class="site-logo-container">
-      {% assign animated_logo = site.data.sanity.settings.headerLogoAnimated %}
-      {% assign header_logo = site.data.sanity.settings.headerLogo %}
-      {% if animated_logo.url %}
-        <img src="{{ animated_logo.url }}" alt="{{ animated_logo.alt | default: 'Janae Dueck Coraggio' }}">
-      {% elsif header_logo.url %}
-        <img src="{{ header_logo.url }}" alt="{{ header_logo.alt | default: 'Janae Dueck Coraggio' }}">
-      {% else %}
-        <img src="{{ '/assets/img/logo-animated.gif' | relative_url }}" alt="Janae Dueck Coraggio">
-      {% endif %}
-    </div>
+    {% include header_logo.liquid %}
 
     <!-- Content -->
     {{ content }}

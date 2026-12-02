@@ -1,8 +1,8 @@
 {
   "title": "Workshops",
   "navbar_enabled": true,
-  "headline": "Read a book + make art!",
-  "body_html": "<p>Please reach out if you’d like me to facilitate a community-based art workshop based on a book! With my training and expertise in art therapy, I believe the art process can be a powerful way of applying what is read and talked about in a group setting. Read <a href=\"https://scholar.dominican.edu/art-therapy-theses-dissertations/1/\" target=\"_blank\" rel=\"noopener noreferrer\">my master’s thesis</a> to see how picture books can offer socio-emotional benefits across a lifespan. My art groups generally include:</p><ul><li>A storybook reading and intro </li><li>Discussion around the book or topic </li><li>1-1.5 hours of art-making</li><li>Sharing and debriefing artwork </li></ul><p>These community-based workshops are approximately 2 hours in length, excluding time for set up and clean up.</p><p>If you’re a faith-based community such as a small group, Christian or Catholic school, or church, I love to base my workshops off of my book, <em>Coloring God’s Love for Me, </em>featuring 100 promises in the Bible. These devotions include object lessons that make learning God’s promises more concrete and tangible for readers of all ages. Although written for 6-9 year olds, the book and workshop can be tailored to teen and adult groups. <strong>In this workshop, I will include an author signing of the book as well as copies for purchasing.</strong></p><p>*Disclaimer: These community-based art workshops <strong>are not art therapy.</strong> If you’re looking for clinical art therapy, please visit the <a href=\"https://arttherapy.org/art-therapist-locator/\" target=\"_blank\" rel=\"noopener noreferrer\">American Art Therapy Association Art Therapist Locator</a> to find a registered art therapist in your area.*</p>",
+  "headline": "Read a story + make art!",
+  "body_html": "<p>Please reach out if you’d like me to facilitate a community-based art workshop! I love to use the creative process to facilitate deep and meaningful discussions around a topic or theme in a group setting. Please read <a href=\"https://scholar.dominican.edu/art-therapy-theses-dissertations/1/\" target=\"_blank\" rel=\"noopener noreferrer\">my master’s thesis</a> to see how I integrate picture books into the art making process, and learn how creative interventions can offer socio-emotional benefits. My art workshops generally include:</p><ul><li>A reading of a storybook, poem, or short story&nbsp; </li><li>Discussion of the theme or topic for the art</li><li>One hour of art-making</li><li>Sharing and debriefing artwork </li></ul><p>These community-based workshops are approximately 2 hours in length, excluding time for set up and clean up. <strong>*Virtual option available, please reach out for details </strong></p><p>If you’re a faith-based community such as a small group, Christian or Catholic school, or church, I love to base my workshops off of my published book, <em><a href=\"https://www.amazon.com/clp/1400236347?lv=shuf&channelId=500\" target=\"_blank\" rel=\"noopener noreferrer\">Coloring God’s Love for Me</a>, </em>featuring 100 promises in the Bible. These devotions include object lessons that make learning God’s promises more concrete and tangible for readers of all ages. Although written for 6-9 year olds, the book and workshop can be tailored to teen and adult groups! <strong>In this workshop, I will include an author signing of the book as well as copies for purchasing.</strong></p><p>*Disclaimer: These community-based art workshops <strong>are not art therapy.</strong> If you’re looking for clinical art therapy for a health need or mental health concern, please visit the <a href=\"https://arttherapy.org/art-therapist-locator/\" target=\"_blank\" rel=\"noopener noreferrer\">American Art Therapy Association Art Therapist Locator</a> to find a registered art therapist in your area.*</p>",
   "images": [
     {
       "caption": "Workshop",
@@ -10,55 +10,6 @@
       "url": "https://cdn.sanity.io/images/jto96msg/production/ff6eb702cb692c33c38a2b02d6c84d921c8f3f24-1200x800.jpg",
       "width": 1200,
       "height": 800
-    },
-    {
-      "caption": "Workshop",
-      "alt": "Workshop",
-      "url": "https://cdn.sanity.io/images/jto96msg/production/b018b73b4741dcdd654d9b38db7ab98f116b9fc9-900x1048.jpg",
-      "width": 900,
-      "height": 1048
-    },
-    {
-      "caption": "Workshop",
-      "alt": "Workshop",
-      "url": "https://cdn.sanity.io/images/jto96msg/production/0d696ae025994e48639bccb6d5ba1ff3a0bf1e72-4032x3024.jpg",
-      "width": 4032,
-      "height": 3024
-    },
-    {
-      "caption": "Workshop",
-      "alt": "Workshop",
-      "url": "https://cdn.sanity.io/images/jto96msg/production/c4dd2a1d74f6b401219f0a8547cff395cf4659a3-813x646.jpg",
-      "width": 813,
-      "height": 646
-    },
-    {
-      "caption": "Workshop",
-      "alt": "Workshop",
-      "url": "https://cdn.sanity.io/images/jto96msg/production/11778622d1f146f795e6ac1eaa28564ded9546c8-937x1200.jpg",
-      "width": 937,
-      "height": 1200
-    },
-    {
-      "caption": "Workshop",
-      "alt": "Workshop",
-      "url": "https://cdn.sanity.io/images/jto96msg/production/1b45307ae6d74148e995014ee08d08ee83209e32-2939x3621.jpg",
-      "width": 2939,
-      "height": 3621
-    },
-    {
-      "caption": "Workshop",
-      "alt": "Workshop",
-      "url": "https://cdn.sanity.io/images/jto96msg/production/597d64c98f405f9ec21cfe9db6348062a731f8c9-3024x4032.jpg",
-      "width": 3024,
-      "height": 4032
-    },
-    {
-      "caption": "Workshop",
-      "alt": "Workshop",
-      "url": "https://cdn.sanity.io/images/jto96msg/production/8c61ad133aadb9c561e9b850eb00b4af0c76f666-3024x4032.jpg",
-      "width": 3024,
-      "height": 4032
     }
   ]
 }

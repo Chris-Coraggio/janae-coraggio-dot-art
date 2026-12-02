@@ -376,12 +376,14 @@ async function seed() {
   let footerAsset = null;
 
   if (existsSync("assets/img/logo-animated.gif")) {
-    animatedAsset = await uploadImage("assets/img/logo-animated.gif", "Homepage Animated Logo");
+    animatedAsset = await uploadImage("assets/img/logo-animated.gif", "Header Animated Logo");
   }
   if (existsSync("assets/img/logo.jpeg")) {
     staticHeaderAsset = await uploadImage("assets/img/logo.jpeg", "Header Logo");
   }
-  if (existsSync("assets/img/footer-logo.png")) {
+  if (existsSync("assets/img/footer-logo-animated.gif")) {
+    footerAsset = await uploadImage("assets/img/footer-logo-animated.gif", "Footer Animated Logo");
+  } else if (existsSync("assets/img/footer-logo.png")) {
     footerAsset = await uploadImage("assets/img/footer-logo.png", "Footer Logo");
   }
 
@@ -391,21 +393,21 @@ async function seed() {
     ...(animatedAsset && {
       headerLogoAnimated: {
         _type: "image",
-        asset: { _type: "reference", _ref: animatedAsset._id },
+        asset: animatedAsset.asset,
         alt: "Janae Dueck Coraggio",
       },
     }),
     ...(staticHeaderAsset && {
       headerLogo: {
         _type: "image",
-        asset: { _type: "reference", _ref: staticHeaderAsset._id },
+        asset: staticHeaderAsset.asset,
         alt: "Janae Dueck Coraggio",
       },
     }),
     ...(footerAsset && {
       footerLogo: {
         _type: "image",
-        asset: { _type: "reference", _ref: footerAsset._id },
+        asset: footerAsset.asset,
         alt: "Janae Dueck Coraggio",
       },
     }),

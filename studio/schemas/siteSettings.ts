@@ -8,9 +8,9 @@ export const siteSettings = defineType({
   fields: [
     defineField({
       name: "headerLogoAnimated",
-      title: "Homepage Animated Logo (GIF)",
+      title: "Header Animated Logo (GIF)",
       type: "image",
-      description: "Animated logo displayed exclusively in the header of the homepage.",
+      description: "Animated logo displayed in the header across all pages.",
       options: {
         hotspot: true,
       },
@@ -25,9 +25,9 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: "headerLogo",
-      title: "Header Logo (Static)",
+      title: "Header Logo (Static Fallback)",
       type: "image",
-      description: "Static logo displayed in the header on all pages except the homepage.",
+      description: "Fallback static logo displayed in the header if no animated logo is uploaded.",
       options: {
         hotspot: true,
       },
@@ -44,7 +44,7 @@ export const siteSettings = defineType({
       name: "footerLogo",
       title: "Footer Logo",
       type: "image",
-      description: "Artwork logo displayed in the footer of every page.",
+      description: "Artwork logo (GIF or static image) displayed in the footer of every page.",
       options: {
         hotspot: true,
       },

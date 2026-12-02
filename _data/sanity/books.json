@@ -113,9 +113,9 @@
     "images": [
       {
         "alt": "Fifi the Birthday Grump",
-        "url": "https://cdn.sanity.io/images/jto96msg/production/79ba3001b2d88d8b0cf76f066f309811cae1fad9-960x1200.jpg",
-        "width": 960,
-        "height": 1200
+        "url": "https://cdn.sanity.io/images/jto96msg/production/aa12c0795940223f6380696ad22ea4dd552eb886-1200x750.jpg",
+        "width": 1200,
+        "height": 750
       },
       {
         "alt": "Fifi the Birthday Grump",
@@ -131,9 +131,9 @@
       },
       {
         "alt": "Fifi the Birthday Grump",
-        "url": "https://cdn.sanity.io/images/jto96msg/production/aa12c0795940223f6380696ad22ea4dd552eb886-1200x750.jpg",
-        "width": 1200,
-        "height": 750
+        "url": "https://cdn.sanity.io/images/jto96msg/production/79ba3001b2d88d8b0cf76f066f309811cae1fad9-960x1200.jpg",
+        "width": 960,
+        "height": 1200
       }
     ]
   },
@@ -207,6 +207,12 @@
       },
       {
         "alt": "The Happy Field",
+        "url": "https://cdn.sanity.io/images/jto96msg/production/682dffcfcd176e20926896458e211dd80de40b3d-1200x600.jpg",
+        "width": 1200,
+        "height": 600
+      },
+      {
+        "alt": "The Happy Field",
         "url": "https://cdn.sanity.io/images/jto96msg/production/747413508bb25deebe7be271b9e3de8e77c3b7c6-1200x1168.jpg",
         "width": 1200,
         "height": 1168
@@ -219,9 +225,9 @@
       },
       {
         "alt": "The Happy Field",
-        "url": "https://cdn.sanity.io/images/jto96msg/production/682dffcfcd176e20926896458e211dd80de40b3d-1200x600.jpg",
-        "width": 1200,
-        "height": 600
+        "url": null,
+        "width": null,
+        "height": null
       }
     ]
   },
