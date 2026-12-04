@@ -1,4 +1,39 @@
 {
+  "navbarFontColor": "#7e5e3e",
+  "navbarActiveColor": "#b509ac",
+  "navbarFontSize": "16px",
+  "navbarItems": [
+    {
+      "pageKey": "home",
+      "label": "Home",
+      "enabled": true
+    },
+    {
+      "pageKey": "about",
+      "label": "About",
+      "enabled": true
+    },
+    {
+      "pageKey": "books",
+      "label": "Books",
+      "enabled": true
+    },
+    {
+      "pageKey": "workshops",
+      "label": "Workshops",
+      "enabled": true
+    },
+    {
+      "pageKey": "murals",
+      "label": "Murals",
+      "enabled": true
+    },
+    {
+      "pageKey": "contact",
+      "label": "Contact",
+      "enabled": true
+    }
+  ],
   "headerLogoAnimated": {
     "url": "https://cdn.sanity.io/images/jto96msg/production/32c4664889aca2aac99ffc823f1965a5d82ed07f-720x575.gif",
     "alt": "Janae Dueck Coraggio",

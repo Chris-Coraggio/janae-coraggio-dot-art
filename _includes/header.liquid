@@ -1,6 +1,19 @@
 <header>
+  {% assign nav_settings = site.data.sanity.settings %}
+  {% capture navbar_style %}
+    {%- if nav_settings.navbarFontColor -%}--navbar-font-color: {{ nav_settings.navbarFontColor }};{%- endif -%}
+    {%- if nav_settings.navbarActiveColor -%}--navbar-active-color: {{ nav_settings.navbarActiveColor }};{%- endif -%}
+    {%- if nav_settings.navbarFontSize -%}--navbar-font-size: {{ nav_settings.navbarFontSize }};{%- endif -%}
+  {% endcapture %}
   <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <nav
+    id="navbar"
+    class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}"
+    role="navigation"
+    {% if navbar_style != blank %}
+      style="{{ navbar_style | strip }}"
+    {% endif %}
+  >
     <div class="container">
       {% if site.enable_navbar_social %}
         <!-- Social Icons -->
@@ -24,121 +37,210 @@
 
       <div class="collapse navbar-collapse text-right" id="navbarNav">
         <ul class="navbar-nav ml-auto flex-nowrap">
-          {% for page in site.pages %}
-            {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
-          {% endfor %}
-
-          <!-- About -->
-          <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}">
-              {{- about_title }}
-              {% if page.permalink == '/' %}
-                <span class="sr-only">(current)</span>
+          {% if nav_settings.navbarItems and nav_settings.navbarItems.size > 0 %}
+            {% for item in nav_settings.navbarItems %}
+              {% assign item_enabled = true %}
+              {% if item.enabled == false %}
+                {% assign item_enabled = false %}
               {% endif %}
-            </a>
-          </li>
+              {% assign item_url = '' %}
+              {% assign item_label = item.label %}
+              {% assign item_active = false %}
 
-          <!-- Other pages -->
-          {% assign sorted_pages = site.pages | sort: 'nav_order' %}
-          {% for p in sorted_pages %}
-            {% assign nav_enabled = true %}
-            {% if p.url contains '/workshops' and site.data.sanity.workshops.navbar_enabled == false %}
-              {% assign nav_enabled = false %}
-            {% elsif p.url contains '/murals' and site.data.sanity.murals.navbar_enabled == false %}
-              {% assign nav_enabled = false %}
-            {% elsif p.url contains '/contact' and site.data.sanity.contact.navbar_enabled == false %}
-              {% assign nav_enabled = false %}
-            {% elsif p.url contains '/about' and site.data.sanity.about.navbar_enabled == false %}
-              {% assign nav_enabled = false %}
-            {% elsif p.url contains '/books' and site.data.sanity.booksPage.navbar_enabled == false %}
-              {% assign nav_enabled = false %}
-            {% endif %}
-            {% if p.nav and p.autogen == null and nav_enabled %}
-              {% if p.dropdown %}
-                {% assign has_active_child = false %}
-                {% for child in p.children %}
-                  {% if page.title == child.title %}
-                    {% assign has_active_child = true %}
+              {% case item.pageKey %}
+                {% when 'home' %}
+                  {% assign item_url = '/' %}
+                  {% if item_label == null or item_label == '' %}
+                    {% assign item_label = 'Home' %}
                   {% endif %}
-                {% endfor %}
-                <li class="nav-item dropdown {% if p.dropdown_header_only %}dropdown-hover{% endif %} {% if page.title == p.title or has_active_child %}active{% endif %}">
-                  {% if p.dropdown_header_only %}
-                    <span class="nav-link dropdown-header-only">
-                      {{- p.title }}
-                      {% if page.title == p.title or has_active_child %}
-                        <span class="sr-only">(current)</span>
-                      {% endif %}
-                    </span>
-                  {% else %}
-                    <a
-                      class="nav-link dropdown-toggle"
-                      href="#"
-                      id="navbarDropdown"
-                      role="button"
-                      data-toggle="dropdown"
-                      aria-haspopup="true"
-                      aria-expanded="false"
-                    >
-                      {{- p.title }}
-                      {% if page.title == p.title or has_active_child %}
-                        <span class="sr-only">(current)</span>
-                      {% endif %}
-                    </a>
+                  {% if page.permalink == '/' or page.url == '/' %}
+                    {% assign item_active = true %}
                   {% endif %}
-                  <div
-                    class="dropdown-menu dropdown-menu-right"
-                    {% unless p.dropdown_header_only %}
-                      aria-labelledby="navbarDropdown"
-                    {% endunless %}
-                  >
-                    {% for child in p.children %}
-                      {% if child.title == 'divider' %}
-                        <div class="dropdown-divider"></div>
-                      {% elsif child.type == 'section_header' %}
-                        <h6 class="dropdown-header">{{ child.title }}</h6>
-                      {% else %}
-                        <a
-                          class="dropdown-item {% if page.title == child.title %}active{% endif %}"
-                          href="{% if child.permalink contains '://' %}{{ child.permalink }}{% else %}{{ child.permalink | relative_url }}{% endif %}"
-                        >
-                          {{- child.title -}}
-                        </a>
-                      {% endif %}
-                    {% endfor %}
-                  </div>
-                </li>
-              {% else %}
-                {% assign parent_link = p.permalink | remove: 'index.html' %}
-                <li class="nav-item {% if page.url contains parent_link %}active{% endif %}">
-                  {%- if p.permalink contains '://' -%}
-                    {%- assign url = p.permalink -%}
-                  {%- elsif p.permalink contains '/blog/' -%}
-                    {%- assign url = '/blog/' -%}
-                  {%- else -%}
-                    {%- assign url = p.url -%}
-                  {%- endif %}
-                  {% assign nav_label = p.nav_title | default: p.title %}
-                  {% if p.url contains '/workshops' and site.data.sanity.workshops.title %}
-                    {% assign nav_label = site.data.sanity.workshops.title %}
-                  {% elsif p.url contains '/murals' and site.data.sanity.murals.title %}
-                    {% assign nav_label = site.data.sanity.murals.title %}
-                  {% elsif p.url contains '/contact' and site.data.sanity.contact.title %}
-                    {% assign nav_label = site.data.sanity.contact.title %}
-                  {% elsif p.url contains '/about' and site.data.sanity.about.title %}
-                    {% assign nav_label = site.data.sanity.about.title %}
-                  {% elsif p.url contains '/books' and site.data.sanity.booksPage.title %}
-                    {% assign nav_label = site.data.sanity.booksPage.title %}
+                {% when 'about' %}
+                  {% assign item_url = '/about' %}
+                  {% if site.data.sanity.about.navbar_enabled == false %}
+                    {% assign item_enabled = false %}
                   {% endif %}
-                  <a class="nav-link" href="{{ url | relative_url }}">
-                    {{- nav_label -}}
-                    {% if page.url contains p.url %}
+                  {% if item_label == null or item_label == '' %}
+                    {% assign item_label = site.data.sanity.about.title | default: 'About' %}
+                  {% endif %}
+                  {% if page.url contains '/about' %}
+                    {% assign item_active = true %}
+                  {% endif %}
+                {% when 'books' %}
+                  {% assign item_url = '/books/' %}
+                  {% if site.data.sanity.booksPage.navbar_enabled == false %}
+                    {% assign item_enabled = false %}
+                  {% endif %}
+                  {% if item_label == null or item_label == '' %}
+                    {% assign item_label = site.data.sanity.booksPage.title | default: 'Books' %}
+                  {% endif %}
+                  {% if page.url contains '/books' %}
+                    {% assign item_active = true %}
+                  {% endif %}
+                {% when 'workshops' %}
+                  {% assign item_url = '/workshops/' %}
+                  {% if site.data.sanity.workshops.navbar_enabled == false %}
+                    {% assign item_enabled = false %}
+                  {% endif %}
+                  {% if item_label == null or item_label == '' %}
+                    {% assign item_label = site.data.sanity.workshops.title | default: 'Workshops' %}
+                  {% endif %}
+                  {% if page.url contains '/workshops' %}
+                    {% assign item_active = true %}
+                  {% endif %}
+                {% when 'murals' %}
+                  {% assign item_url = '/murals/' %}
+                  {% if site.data.sanity.murals.navbar_enabled == false %}
+                    {% assign item_enabled = false %}
+                  {% endif %}
+                  {% if item_label == null or item_label == '' %}
+                    {% assign item_label = site.data.sanity.murals.title | default: 'Murals' %}
+                  {% endif %}
+                  {% if page.url contains '/murals' %}
+                    {% assign item_active = true %}
+                  {% endif %}
+                {% when 'contact' %}
+                  {% assign item_url = '/contact/' %}
+                  {% if site.data.sanity.contact.navbar_enabled == false %}
+                    {% assign item_enabled = false %}
+                  {% endif %}
+                  {% if item_label == null or item_label == '' %}
+                    {% assign item_label = site.data.sanity.contact.title | default: 'Contact' %}
+                  {% endif %}
+                  {% if page.url contains '/contact' %}
+                    {% assign item_active = true %}
+                  {% endif %}
+              {% endcase %}
+
+              {% if item_enabled and item_url != '' %}
+                <li class="nav-item {% if item_active %}active{% endif %}">
+                  <a class="nav-link" href="{{ item_url | relative_url }}">
+                    {{- item_label -}}
+                    {% if item_active %}
                       <span class="sr-only">(current)</span>
                     {% endif %}
                   </a>
                 </li>
               {% endif %}
-            {% endif %}
-          {% endfor %}
+            {% endfor %}
+          {% else %}
+            {% for page in site.pages %}
+              {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
+            {% endfor %}
+
+            <!-- About -->
+            <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
+              <a class="nav-link" href="{{ '/' | relative_url }}">
+                {{- about_title }}
+                {% if page.permalink == '/' %}
+                  <span class="sr-only">(current)</span>
+                {% endif %}
+              </a>
+            </li>
+
+            <!-- Other pages -->
+            {% assign sorted_pages = site.pages | sort: 'nav_order' %}
+            {% for p in sorted_pages %}
+              {% assign nav_enabled = true %}
+              {% if p.url contains '/workshops' and site.data.sanity.workshops.navbar_enabled == false %}
+                {% assign nav_enabled = false %}
+              {% elsif p.url contains '/murals' and site.data.sanity.murals.navbar_enabled == false %}
+                {% assign nav_enabled = false %}
+              {% elsif p.url contains '/contact' and site.data.sanity.contact.navbar_enabled == false %}
+                {% assign nav_enabled = false %}
+              {% elsif p.url contains '/about' and site.data.sanity.about.navbar_enabled == false %}
+                {% assign nav_enabled = false %}
+              {% elsif p.url contains '/books' and site.data.sanity.booksPage.navbar_enabled == false %}
+                {% assign nav_enabled = false %}
+              {% endif %}
+              {% if p.nav and p.autogen == null and nav_enabled %}
+                {% if p.dropdown %}
+                  {% assign has_active_child = false %}
+                  {% for child in p.children %}
+                    {% if page.title == child.title %}
+                      {% assign has_active_child = true %}
+                    {% endif %}
+                  {% endfor %}
+                  <li class="nav-item dropdown {% if p.dropdown_header_only %}dropdown-hover{% endif %} {% if page.title == p.title or has_active_child %}active{% endif %}">
+                    {% if p.dropdown_header_only %}
+                      <span class="nav-link dropdown-header-only">
+                        {{- p.title }}
+                        {% if page.title == p.title or has_active_child %}
+                          <span class="sr-only">(current)</span>
+                        {% endif %}
+                      </span>
+                    {% else %}
+                      <a
+                        class="nav-link dropdown-toggle"
+                        href="#"
+                        id="navbarDropdown"
+                        role="button"
+                        data-toggle="dropdown"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                      >
+                        {{- p.title }}
+                        {% if page.title == p.title or has_active_child %}
+                          <span class="sr-only">(current)</span>
+                        {% endif %}
+                      </a>
+                    {% endif %}
+                    <div
+                      class="dropdown-menu dropdown-menu-right"
+                      {% unless p.dropdown_header_only %}
+                        aria-labelledby="navbarDropdown"
+                      {% endunless %}
+                    >
+                      {% for child in p.children %}
+                        {% if child.title == 'divider' %}
+                          <div class="dropdown-divider"></div>
+                        {% elsif child.type == 'section_header' %}
+                          <h6 class="dropdown-header">{{ child.title }}</h6>
+                        {% else %}
+                          <a
+                            class="dropdown-item {% if page.title == child.title %}active{% endif %}"
+                            href="{% if child.permalink contains '://' %}{{ child.permalink }}{% else %}{{ child.permalink | relative_url }}{% endif %}"
+                          >
+                            {{- child.title -}}
+                          </a>
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  </li>
+                {% else %}
+                  {% assign parent_link = p.permalink | remove: 'index.html' %}
+                  <li class="nav-item {% if page.url contains parent_link %}active{% endif %}">
+                    {%- if p.permalink contains '://' -%}
+                      {%- assign url = p.permalink -%}
+                    {%- elsif p.permalink contains '/blog/' -%}
+                      {%- assign url = '/blog/' -%}
+                    {%- else -%}
+                      {%- assign url = p.url -%}
+                    {%- endif %}
+                    {% assign nav_label = p.nav_title | default: p.title %}
+                    {% if p.url contains '/workshops' and site.data.sanity.workshops.title %}
+                      {% assign nav_label = site.data.sanity.workshops.title %}
+                    {% elsif p.url contains '/murals' and site.data.sanity.murals.title %}
+                      {% assign nav_label = site.data.sanity.murals.title %}
+                    {% elsif p.url contains '/contact' and site.data.sanity.contact.title %}
+                      {% assign nav_label = site.data.sanity.contact.title %}
+                    {% elsif p.url contains '/about' and site.data.sanity.about.title %}
+                      {% assign nav_label = site.data.sanity.about.title %}
+                    {% elsif p.url contains '/books' and site.data.sanity.booksPage.title %}
+                      {% assign nav_label = site.data.sanity.booksPage.title %}
+                    {% endif %}
+                    <a class="nav-link" href="{{ url | relative_url }}">
+                      {{- nav_label -}}
+                      {% if page.url contains p.url %}
+                        <span class="sr-only">(current)</span>
+                      {% endif %}
+                    </a>
+                  </li>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">

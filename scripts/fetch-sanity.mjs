@@ -250,9 +250,32 @@ const contactOut = contact
 writeFileSync("_data/sanity/contact.json", JSON.stringify(contactOut, null, 2));
 console.log(`✓ contact: ${contact ? "found" : "not yet in Sanity — using fallback"}`);
 
-// ── Site Settings (Header & Footer Logos) ──────────────────────────────────
+/** Normalize CSS font-size strings; bare numbers become px */
+function normalizeCssSize(val) {
+  if (val == null) return null;
+  const trimmed = String(val).trim();
+  if (!trimmed) return null;
+  return /^\d+(\.\d+)?$/.test(trimmed) ? `${trimmed}px` : trimmed;
+}
+
+/** Trim optional string values, returning null if blank */
+function normalizeText(val) {
+  if (val == null) return null;
+  const trimmed = String(val).trim();
+  return trimmed || null;
+}
+
+// ── Site Settings (Header, Footer Logos & Navbar) ──────────────────────────
 const settings = await client.fetch(
   `*[_type == "siteSettings"][0]{
+    navbarFontColor,
+    navbarActiveColor,
+    navbarFontSize,
+    navbarItems[]{
+      pageKey,
+      label,
+      enabled
+    },
     "headerLogoAnimated": headerLogoAnimated{
       alt,
       "url": asset->url,
@@ -278,6 +301,18 @@ const settings = await client.fetch(
 );
 
 const settingsOut = {
+  navbarFontColor: normalizeText(settings?.navbarFontColor),
+  navbarActiveColor: normalizeText(settings?.navbarActiveColor),
+  navbarFontSize: normalizeCssSize(settings?.navbarFontSize),
+  navbarItems: Array.isArray(settings?.navbarItems)
+    ? settings.navbarItems
+        .filter((item) => item && item.pageKey)
+        .map((item) => ({
+          pageKey: item.pageKey,
+          label: normalizeText(item.label),
+          enabled: item.enabled !== false,
+        }))
+    : null,
   headerLogoAnimated: settings?.headerLogoAnimated?.url
     ? {
         url: settings.headerLogoAnimated.url,

@@ -415,20 +415,21 @@ ul.task-list input[type="checkbox"] {
   }
 
   .navbar-nav .nav-item .nav-link {
-    color: var(--global-text-color);
+    color: var(--navbar-font-color, var(--global-text-color));
+    font-size: var(--navbar-font-size, inherit);
 
     &:hover {
-      color: var(--global-hover-color);
+      color: var(--navbar-active-color, var(--global-hover-color));
     }
   }
 
   .navbar-nav .nav-item.active > .nav-link {
     background-color: inherit;
     font-weight: bolder;
-    color: var(--global-theme-color);
+    color: var(--navbar-active-color, var(--global-theme-color));
 
     &:hover {
-      color: var(--global-hover-color);
+      color: var(--navbar-active-color, var(--global-hover-color));
     }
   }
 
@@ -481,12 +482,12 @@ ul.task-list input[type="checkbox"] {
     line-height: 1;
 
     i::before {
-      color: var(--global-text-color);
+      color: var(--navbar-font-color, var(--global-text-color));
       transition: color 0.2s ease-in-out;
     }
 
     &:hover i::before {
-      color: var(--global-theme-color);
+      color: var(--navbar-active-color, var(--global-theme-color));
     }
   }
 }
@@ -518,7 +519,7 @@ ul.task-list input[type="checkbox"] {
     display: block;
     width: 22px;
     height: 2px;
-    background-color: var(--global-text-color);
+    background-color: var(--navbar-font-color, var(--global-text-color));
     border-radius: 1px;
     margin-bottom: 4px;
     transition: all 0.2s;
@@ -558,10 +559,11 @@ ul.task-list input[type="checkbox"] {
   padding: 0;
   border: 0;
   background-color: inherit;
-  color: var(--global-text-color);
+  color: var(--navbar-font-color, var(--global-text-color));
+  font-size: var(--navbar-font-size, inherit);
 
   &:hover {
-    color: var(--global-hover-color);
+    color: var(--navbar-active-color, var(--global-hover-color));
   }
 }
 
